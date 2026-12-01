@@ -37,10 +37,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-/**
- * Tela Registrar Trilha: mostra a posição do usuário no mapa e, quando a trilha
- * está sendo registrada, grava os pontos no banco e calcula velocidade, tempo e distância.
- */
+// Tela Registrar Trilha: mostra a posição do usuário no mapa e, quando a trilha
+// está sendo registrada, grava os pontos no banco e calcula velocidade, tempo e distância.
 public class RegistrarTrilhaActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private static final int REQUEST_LOCATION_UPDATES = 1;
@@ -53,7 +51,7 @@ public class RegistrarTrilhaActivity extends AppCompatActivity implements OnMapR
     private long ultimoToqueNoMapa = 0;          // quando o usuário mexeu no mapa por último
     private boolean primeiraLocalizacao = true;  // para dar o zoom inicial só uma vez
 
-    // API de localização (slides de Localização)
+    // API de localização
     private FusedLocationProviderClient fusedLocationProviderClient;
     private LocationCallback locationCallback;
 
@@ -124,7 +122,7 @@ public class RegistrarTrilhaActivity extends AppCompatActivity implements OnMapR
         startLocationUpdates();
     }
 
-    // ---------------- Localização (mesmo roteiro dos slides) ----------------
+    // ---------------- Localização ----------------
 
     private void startLocationUpdates() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -160,7 +158,7 @@ public class RegistrarTrilhaActivity extends AppCompatActivity implements OnMapR
         }
     }
 
-    /** Chamado a cada nova localização recebida. */
+    // Chamado a cada nova localização recebida.
     private void novaLocalizacao(Location location) {
         if (location == null || mMap == null) return;
         LatLng posicao = new LatLng(location.getLatitude(), location.getLongitude());

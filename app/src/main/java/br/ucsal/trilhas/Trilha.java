@@ -1,8 +1,6 @@
 package br.ucsal.trilhas;
 
-/**
- * Representa um registro da tabela "trilha".
- */
+// Representa um registro da tabela "trilha".
 public class Trilha {
     public long id;
     public String nome;

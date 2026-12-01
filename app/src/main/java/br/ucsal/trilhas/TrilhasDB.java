@@ -8,11 +8,9 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
 
-/**
- * Banco de dados com duas tabelas:
- *  - trilha:    nome, início, fim, velocidade média, velocidade máxima e distância
- *  - waypoints: posições do usuário ao longo do percurso (ligadas à trilha por trilha_id)
- */
+// Banco de dados com duas tabelas:
+// - trilha:    nome, início, fim, velocidade média, velocidade máxima e distância
+// - waypoints: posições do usuário ao longo do percurso (ligadas à trilha por trilha_id)
 public class TrilhasDB extends SQLiteOpenHelper {
     private static final String DATABASE = "trilha_database";
     private static final int VERSION = 2; // versão 2: tabela trilha + coluna trilha_id
@@ -41,7 +39,7 @@ public class TrilhasDB extends SQLiteOpenHelper {
 
     // ---------------- Tabela trilha ----------------
 
-    /** Cria a trilha ao iniciar o monitoramento e devolve o id gerado. */
+    // Cria a trilha ao iniciar o monitoramento e devolve o id gerado.
     public long criarTrilha(String nome, long inicio) {
         ContentValues values = new ContentValues();
         values.put("nome", nome);
@@ -49,7 +47,7 @@ public class TrilhasDB extends SQLiteOpenHelper {
         return getWritableDatabase().insert("trilha", null, values);
     }
 
-    /** Grava fim, velocidades e distância ao finalizar o monitoramento. */
+    // Grava fim, velocidades e distância ao finalizar o monitoramento.
     public void finalizarTrilha(long id, long fim, double velocidadeMedia,
                                 double velocidadeMaxima, double distancia) {
         ContentValues values = new ContentValues();
@@ -66,7 +64,7 @@ public class TrilhasDB extends SQLiteOpenHelper {
         getWritableDatabase().update("trilha", values, "id = " + id, null);
     }
 
-    /** Todas as trilhas, da mais recente para a mais antiga. */
+    // Todas as trilhas, da mais recente para a mais antiga.
     public ArrayList<Trilha> recuperarTrilhas() {
         ArrayList<Trilha> trilhas = new ArrayList<>();
         Cursor cursor = getReadableDatabase().rawQuery(
@@ -87,20 +85,20 @@ public class TrilhasDB extends SQLiteOpenHelper {
         return trilhas;
     }
 
-    /** Apaga uma trilha específica e seus pontos. */
+    // Apaga uma trilha específica e seus pontos.
     public void apagarTrilha(long id) {
         getWritableDatabase().execSQL("DELETE FROM waypoints WHERE trilha_id = " + id);
         getWritableDatabase().execSQL("DELETE FROM trilha WHERE id = " + id);
     }
 
-    /** Apaga as trilhas iniciadas entre "de" e "ate" (milissegundos). */
+    // Apaga as trilhas iniciadas entre "de" e "ate" (milissegundos).
     public void apagarTrilhasNoIntervalo(long de, long ate) {
         getWritableDatabase().execSQL("DELETE FROM waypoints WHERE trilha_id IN " +
                 "(SELECT id FROM trilha WHERE inicio BETWEEN " + de + " AND " + ate + ")");
         getWritableDatabase().execSQL("DELETE FROM trilha WHERE inicio BETWEEN " + de + " AND " + ate);
     }
 
-    /** Apaga todas as trilhas e seus pontos. */
+    // Apaga todas as trilhas e seus pontos.
     public void apagarTodasTrilhas() {
         getWritableDatabase().execSQL("DELETE FROM waypoints");
         getWritableDatabase().execSQL("DELETE FROM trilha");
@@ -108,7 +106,7 @@ public class TrilhasDB extends SQLiteOpenHelper {
 
     // ---------------- Tabela waypoints ----------------
 
-    /** Registra um ponto da trilha (igual ao slide 19, mais o trilha_id). */
+    // Registra um ponto da trilha, ligado a ela pelo trilha_id.
     public void registrarWaypoint(long trilhaId, Waypoint waypoint) {
         ContentValues values = new ContentValues();
         values.put("trilha_id", trilhaId);
@@ -118,7 +116,7 @@ public class TrilhasDB extends SQLiteOpenHelper {
         getWritableDatabase().insert("waypoints", null, values);
     }
 
-    /** Pontos de uma trilha, na ordem do percurso (igual ao slide 22, filtrando a trilha). */
+    // Pontos de uma trilha, na ordem do percurso.
     public ArrayList<Waypoint> recuperarWaypoints(long trilhaId) {
         ArrayList<Waypoint> waypoints = new ArrayList<>();
         Cursor cursor = getReadableDatabase().rawQuery(

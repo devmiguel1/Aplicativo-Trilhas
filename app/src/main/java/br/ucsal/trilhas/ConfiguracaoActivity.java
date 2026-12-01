@@ -9,10 +9,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-/**
- * Tela de Configuração: tipo de mapa (vetorial ou satélite) e forma de navegação
- * (North Up ou Course Up). As opções ficam salvas em SharedPreferences.
- */
+// Tela de Configuração: tipo de mapa (vetorial ou satélite) e forma de navegação
+// (North Up ou Course Up). As opções ficam salvas em SharedPreferences.
 public class ConfiguracaoActivity extends AppCompatActivity {
 
     @Override

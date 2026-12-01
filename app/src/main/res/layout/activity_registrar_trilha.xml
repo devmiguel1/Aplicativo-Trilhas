@@ -6,7 +6,7 @@
     android:fitsSystemWindows="true"
     tools:context=".RegistrarTrilhaActivity">
 
-    <!-- Mapa ocupando a tela inteira (igual ao activity_maps dos slides) -->
+    <!-- Mapa ocupando a tela inteira -->
     <fragment
         android:id="@+id/map_registrar"
         android:name="com.google.android.gms.maps.SupportMapFragment"

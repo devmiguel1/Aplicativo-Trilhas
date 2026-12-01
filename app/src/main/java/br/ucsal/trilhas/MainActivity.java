@@ -7,9 +7,7 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-/**
- * Tela principal: cada botão abre uma das atividades do aplicativo (slide 3 de Google Maps).
- */
+// Tela principal: cada botão abre uma das atividades do aplicativo.
 public class MainActivity extends AppCompatActivity {
 
     @Override

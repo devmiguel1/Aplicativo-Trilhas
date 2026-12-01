@@ -21,10 +21,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
-/**
- * Tela Consultar Trilhas: lista as trilhas registradas e permite
- * visualizar no mapa, editar o nome ou apagar (uma, por intervalo ou todas).
- */
+// Tela Consultar Trilhas: lista as trilhas registradas e permite
+// visualizar no mapa, editar o nome ou apagar (uma, por intervalo ou todas).
 public class ConsultarTrilhasActivity extends AppCompatActivity {
 
     private TrilhasDB trilhasDB;
@@ -82,7 +80,7 @@ public class ConsultarTrilhasActivity extends AppCompatActivity {
         carregarLista(); // recarrega sempre que a tela volta a aparecer
     }
 
-    /** Busca as trilhas no banco e mostra na lista. */
+    // Busca as trilhas no banco e mostra na lista.
     private void carregarLista() {
         trilhas = trilhasDB.recuperarTrilhas();
         ArrayList<String> itens = new ArrayList<>();
@@ -97,7 +95,7 @@ public class ConsultarTrilhasActivity extends AppCompatActivity {
         }
     }
 
-    /** Opções da trilha selecionada: consultar, editar ou apagar. */
+    // Opções da trilha selecionada: consultar, editar ou apagar.
     private void mostrarOpcoes(Trilha trilha) {
         String[] opcoes = {"Consultar no mapa", "Editar nome", "Apagar"};
         new AlertDialog.Builder(this)
@@ -120,7 +118,7 @@ public class ConsultarTrilhasActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** Caixa de diálogo para alterar o nome da trilha. */
+    // Caixa de diálogo para alterar o nome da trilha.
     private void editarNome(Trilha trilha) {
         EditText campoNome = new EditText(this);
         campoNome.setText(trilha.nome);
@@ -141,7 +139,7 @@ public class ConsultarTrilhasActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** Pede duas datas (dd/mm/aaaa) e apaga as trilhas iniciadas nesse período. */
+    // Pede duas datas (dd/mm/aaaa) e apaga as trilhas iniciadas nesse período.
     private void apagarIntervalo() {
         EditText campoDe = new EditText(this);
         campoDe.setHint("Data inicial (dd/mm/aaaa)");

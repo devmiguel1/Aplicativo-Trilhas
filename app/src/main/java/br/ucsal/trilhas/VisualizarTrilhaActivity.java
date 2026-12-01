@@ -17,10 +17,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
-/**
- * Consulta de uma trilha: desenha no mapa o trajeto realizado (polilinha)
- * e mostra início, velocidades, distância e duração.
- */
+// Consulta de uma trilha: desenha no mapa o trajeto realizado (polilinha)
+// e mostra início, velocidades, distância e duração.
 public class VisualizarTrilhaActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private GoogleMap mMap;
@@ -57,7 +55,7 @@ public class VisualizarTrilhaActivity extends AppCompatActivity implements OnMap
             if (t.id == trilhaId) trilha = t;
         }
 
-        // Desenha o percurso com uma polilinha (slide "Desenhando no Mapa")
+        // Desenha o percurso com uma polilinha
         ArrayList<Waypoint> waypoints = trilhasDB.recuperarWaypoints(trilhaId);
         trilhasDB.close();
 
