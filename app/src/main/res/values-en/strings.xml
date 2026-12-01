@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trails</string>
+    <string name="button_registrar">Record Trail</string>
+    <string name="button_consultar">View Trails</string>
+    <string name="button_configuracao">Settings</string>
+    <string name="titulo_configuracao">Settings</string>
+    <string name="label_tipo_mapa">Map type</string>
+    <string name="mapa_vetorial">Vector</string>
+    <string name="mapa_satelite">Satellite</string>
+    <string name="label_navegacao">Navigation mode</string>
+    <string name="nav_north_up">North Up (north always up)</string>
+    <string name="nav_course_up">Course Up (map follows your heading)</string>
+    <string name="button_salvar">Save</string>
+    <string name="label_tempo">Time:</string>
+    <string name="button_iniciar_trilha">Start trail</string>
+    <string name="button_finalizar_trilha">Finish trail</string>
+    <string name="titulo_consultar">Recorded trails</string>
+    <string name="button_apagar_intervalo">Delete period</string>
+    <string name="button_apagar_todas">Delete all</string>
+</resources>

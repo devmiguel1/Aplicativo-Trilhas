@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".RegistrarTrilhaActivity">
+
+    <!-- Mapa ocupando a tela inteira (igual ao activity_maps dos slides) -->
+    <fragment
+        android:id="@+id/map_registrar"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Painel com as informações sobreposto ao mapa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="12dp"
+        android:background="#E6FFFFFF"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/textView_velocidade"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FF000000"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Velocidade: 5,2 km/h" />
+
+        <TextView
+            android:id="@+id/textView_velocidade_maxima"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FF000000"
+            android:textSize="16sp"
+            tools:text="Velocidade máxima: 8,1 km/h" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_tempo"
+                android:textColor="#FF000000"
+                android:textSize="16sp" />
+
+            <!-- Cronômetro com o tempo desde o início do monitoramento -->
+            <Chronometer
+                android:id="@+id/chronometer_trilha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="#FF000000"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textView_distancia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FF000000"
+            android:textSize="16sp"
+            tools:text="Distância: 1,25 km" />
+    </LinearLayout>
+
+    <!-- Botão que inicia / finaliza o registro da trilha -->
+    <Button
+        android:id="@+id/button_iniciar_finalizar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:text="@string/button_iniciar_trilha" />
+</FrameLayout>

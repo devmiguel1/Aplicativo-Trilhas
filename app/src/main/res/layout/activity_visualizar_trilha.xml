@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".VisualizarTrilhaActivity">
+
+    <fragment
+        android:id="@+id/map_visualizar"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Dados da trilha sobrepostos ao mapa -->
+    <TextView
+        android:id="@+id/textView_dados_trilha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="12dp"
+        android:background="#E6FFFFFF"
+        android:elevation="4dp"
+        android:padding="12dp"
+        android:textColor="#FF000000"
+        android:textSize="16sp"
+        tools:text="Início: 30/11/2026 14:05" />
+</FrameLayout>

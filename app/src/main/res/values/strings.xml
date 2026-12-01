@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Trilhas</string>
+    <string name="button_registrar">Registrar Trilha</string>
+    <string name="button_consultar">Consultar Trilhas</string>
+    <string name="button_configuracao">Configuração</string>
+    <string name="titulo_configuracao">Configuração</string>
+    <string name="label_tipo_mapa">Tipo de mapa</string>
+    <string name="mapa_vetorial">Vetorial</string>
+    <string name="mapa_satelite">Satélite</string>
+    <string name="label_navegacao">Forma de navegação</string>
+    <string name="nav_north_up">North Up (norte sempre para cima)</string>
+    <string name="nav_course_up">Course Up (mapa na direção do deslocamento)</string>
+    <string name="button_salvar">Salvar</string>
+    <string name="label_tempo">Tempo:</string>
+    <string name="button_iniciar_trilha">Iniciar trilha</string>
+    <string name="button_finalizar_trilha">Finalizar trilha</string>
+    <string name="titulo_consultar">Trilhas registradas</string>
+    <string name="button_apagar_intervalo">Apagar período</string>
+    <string name="button_apagar_todas">Apagar todas</string>
+</resources>
